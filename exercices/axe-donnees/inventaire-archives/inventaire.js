@@ -2,15 +2,20 @@
 
 /**
  * Ajoute un artefact à l'inventaire.
+ * @param {any[]} inventory L'inventaire
+ * @param {any} artifact L'artéfact à ajouter dans l'inventaire
+ * @returns {any[]} L'inventaire avec l'artéfact rajouter
  */
 export function addArtifact(inventory, artifact) {
-  // TODO
+  inventory.push(artifact)
+  return inventory;
 }
 
 /**
  * Retire le dernier artefact de l'inventaire.
  */
 export function removeLastArtifact(inventory) {
+  return inventory.pop();
   // TODO
 }
 
