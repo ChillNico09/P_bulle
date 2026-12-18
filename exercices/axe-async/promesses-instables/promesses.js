@@ -19,7 +19,10 @@ export function createSignal(message) {
  */
 export function delayValue(value, delay) {
   return new Promise((resolve) =>{
-    setTimeout(delayValue, delay) ? resolve(value) : false;
+    //setTimeout(delayValue, delay) ? resolve(value) : false;
+    setTimeout(() => {
+      resolve(value)
+    }, delay);
   })
 }
 
