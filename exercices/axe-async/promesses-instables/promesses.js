@@ -19,7 +19,6 @@ export function createSignal(message) {
  */
 export function delayValue(value, delay) {
   return new Promise((resolve) =>{
-    //setTimeout(delayValue, delay) ? resolve(value) : false;
     setTimeout(() => {
       resolve(value)
     }, delay);
@@ -43,11 +42,9 @@ export function checkTemporalCode(code) {
  * @returns Retourne "Signal : <message>"
  */
 export function prepareMessage(message) {
-  return new Promise((resolve) => {
-    createSignal(message).then(() => {
-      resolve(`Signal : ${message}`)
+  return createSignal(message).then(() => {
+      return (`Signal : ${message}`)
     })
-  })
 }
 
 /**
