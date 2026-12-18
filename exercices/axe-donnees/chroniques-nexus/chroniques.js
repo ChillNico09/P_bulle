@@ -45,16 +45,15 @@ export function daysBetween(date1, date2) {
 
 /**
  * Recherche une découverte par son nom.
- * @param {any} discoveries La découverte
+ * @param {Discovery[]} discoveries La découverte
  * @param {string} name Le nom à trouver
- * @returns {any} Si c'est la bonne découverte ou non
+ * @returns {Discovery} Si c'est la bonne découverte ou non
  */
 export function findDiscovery(discoveries, name) {
-  for (let index = 0; index < discoveries.length; index++) {
-    if(discoveries[index].name == name){
-      return discoveries[index];
+   return discoveries.find((element) =>{
+      return element.name === name;
     }
-  }
+  );
 }
 
 /**
@@ -63,5 +62,5 @@ export function findDiscovery(discoveries, name) {
  * @returns {string} Le résumé de la découverte
  */
 export function discoverySummary(discovery) {
-  return `${discovery.name} - ${discovery.year()}`
+  return `${discovery.name} - ${discovery.year()}`;
 }
